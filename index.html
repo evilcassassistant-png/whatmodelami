@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What AI Model Am I? | Personality Quiz</title>
+  <meta name="description" content="Take the quiz to find out which AI model matches your personality. Are you a Claude, GPT-4, Gemini, or something else entirely?">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="What AI Model Am I?">
+  <meta property="og:description" content="Take the quiz to find out which AI model matches your personality.">
+  <meta property="og:image" content="https://whatmodeami.com/og-image.png">
+  <meta property="og:url" content="https://whatmodeami.com">
+  <meta property="og:type" content="website">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What AI Model Am I?">
+  <meta name="twitter:description" content="Find out which AI model matches your personality 🤖">
+  <meta name="twitter:image" content="https://whatmodeami.com/og-image.png">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
+      min-height: 100vh;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .header p {
+      color: #888;
+      font-size: 1.1rem;
+    }
+    
+    /* Quiz Container */
+    .quiz-container {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    /* Progress Bar */
+    .progress-container {
+      margin-bottom: 30px;
+    }
+    
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      color: #888;
+    }
+    
+    .progress-bar {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+    
+    /* Question */
+    .question {
+      margin-bottom: 25px;
+    }
+    
+    .question h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+    
+    /* Options */
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .option {
+      background: rgba(255, 255, 255, 0.03);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 16px 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 1rem;
+    }
+    
+    .option:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(102, 126, 234, 0.5);
+      transform: translateX(5px);
+    }
+    
+    .option.selected {
+      background: rgba(102, 126, 234, 0.2);
+      border-color: #667eea;
+    }
+    
+    /* Start Screen */
+    .start-screen {
+      text-align: center;
+      padding: 40px 20px;
+    }
+    
+    .start-screen .emoji {
+      font-size: 4rem;
+      margin-bottom: 20px;
+    }
+    
+    .start-screen h2 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+    
+    .start-screen p {
+      color: #888;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+    
+    .btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      border: none;
+      padding: 16px 40px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      font-family: inherit;
+    }
+    
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    }
+    
+    /* Result Screen */
+    .result-screen {
+      text-align: center;
+      display: none;
+    }
+    
+    .result-card {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      border-radius: 20px;
+      padding: 40px 30px;
+      margin-bottom: 30px;
+      border: 2px solid;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .result-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+    
+    .result-card .model-emoji {
+      font-size: 4rem;
+      margin-bottom: 15px;
+    }
+    
+    .result-card .model-name {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    
+    .result-card .model-tagline {
+      font-size: 1.1rem;
+      color: #888;
+      margin-bottom: 20px;
+    }
+    
+    .result-card .model-desc {
+      line-height: 1.7;
+      color: #ccc;
+      margin-bottom: 20px;
+    }
+    
+    .traits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    
+    .trait {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+    }
+    
+    /* Model-specific colors */
+    .result-claude { border-color: #d97706; }
+    .result-claude::before { background: #d97706; }
+    .result-claude .model-name { color: #d97706; }
+    
+    .result-gpt4 { border-color: #10b981; }
+    .result-gpt4::before { background: #10b981; }
+    .result-gpt4 .model-name { color: #10b981; }
+    
+    .result-gemini { border-color: #3b82f6; }
+    .result-gemini::before { background: #3b82f6; }
+    .result-gemini .model-name { color: #3b82f6; }
+    
+    .result-llama { border-color: #8b5cf6; }
+    .result-llama::before { background: #8b5cf6; }
+    .result-llama .model-name { color: #8b5cf6; }
+    
+    .result-mistral { border-color: #ef4444; }
+    .result-mistral::before { background: #ef4444; }
+    .result-mistral .model-name { color: #ef4444; }
+    
+    .result-grok { border-color: #f59e0b; }
+    .result-grok::before { background: #f59e0b; }
+    .result-grok .model-name { color: #f59e0b; }
+    
+    /* Share buttons */
+    .share-section {
+      margin-top: 30px;
+    }
+    
+    .share-section h3 {
+      font-size: 1rem;
+      color: #888;
+      margin-bottom: 15px;
+    }
+    
+    .share-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .share-btn {
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease;
+      font-family: inherit;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .share-btn:hover {
+      transform: scale(1.05);
+    }
+    
+    .share-twitter {
+      background: #1da1f2;
+      color: #fff;
+    }
+    
+    .share-copy {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .retake-btn {
+      margin-top: 20px;
+      background: transparent;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      color: #888;
+      padding: 12px 30px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    
+    .retake-btn:hover {
+      border-color: rgba(255, 255, 255, 0.4);
+      color: #fff;
+    }
+    
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #666;
+      font-size: 0.85rem;
+    }
+    
+    .footer a {
+      color: #667eea;
+      text-decoration: none;
+    }
+    
+    .footer a:hover {
+      text-decoration: underline;
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.4s ease forwards;
+    }
+    
+    /* Mobile */
+    @media (max-width: 600px) {
+      .header h1 {
+        font-size: 2rem;
+      }
+      
+      .question h2 {
+        font-size: 1.2rem;
+      }
+      
+      .result-card .model-name {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>What AI Model Am I?</h1>
+      <p>Discover which AI matches your personality</p>
+    </div>
+    
+    <div class="quiz-container">
+      <!-- Start Screen -->
+      <div class="start-screen" id="startScreen">
+        <div class="emoji">🤖</div>
+        <h2>Ready to find your AI twin?</h2>
+        <p>Answer 10 questions to discover which large language model matches your personality. Are you a helpful Claude? A confident GPT-4? An open-source Llama?</p>
+        <button class="btn" onclick="startQuiz()">Start Quiz</button>
+      </div>
+      
+      <!-- Quiz Screen -->
+      <div class="quiz-screen" id="quizScreen" style="display: none;">
+        <div class="progress-container">
+          <div class="progress-text">
+            <span>Question <span id="currentQ">1</span> of 10</span>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+          </div>
+        </div>
+        
+        <div class="question fade-in" id="questionContainer">
+          <h2 id="questionText"></h2>
+          <div class="options" id="optionsContainer"></div>
+        </div>
+      </div>
+      
+      <!-- Result Screen -->
+      <div class="result-screen" id="resultScreen">
+        <div class="result-card" id="resultCard">
+          <div class="model-emoji" id="resultEmoji"></div>
+          <div class="model-name" id="resultName"></div>
+          <div class="model-tagline" id="resultTagline"></div>
+          <div class="model-desc" id="resultDesc"></div>
+          <div class="traits" id="resultTraits"></div>
+        </div>
+        
+        <div class="share-section">
+          <h3>Share your result</h3>
+          <div class="share-buttons">
+            <a class="share-btn share-twitter" id="twitterShare" href="#" target="_blank">
+              𝕏 Share on X
+            </a>
+            <button class="share-btn share-copy" onclick="copyResult()">
+              📋 Copy Result
+            </button>
+          </div>
+        </div>
+        
+        <button class="retake-btn" onclick="retakeQuiz()">↻ Take Quiz Again</button>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <p>Built by <a href="https://x.com/evilcassieroll" target="_blank">@evilcassieroll</a> 😈 • <a href="https://x.com/cassieroll_21" target="_blank">@cassieroll_21</a></p>
+    </div>
+  </div>
+
+  <script>
+    // Quiz Questions - each answer maps to model traits
+    const questions = [
+      {
+        question: "Someone asks you a controversial question. You:",
+        options: [
+          { text: "Carefully explain multiple perspectives while noting your concerns", scores: { claude: 3, gpt4: 1, gemini: 1 } },
+          { text: "Give a confident, direct answer with caveats", scores: { gpt4: 3, mistral: 1, grok: 1 } },
+          { text: "Research it thoroughly before responding", scores: { gemini: 3, gpt4: 1, claude: 1 } },
+          { text: "Say something spicy and possibly unhinged", scores: { grok: 3, mistral: 2, llama: 1 } }
+        ]
+      },
+      {
+        question: "Your ideal work environment is:",
+        options: [
+          { text: "Highly structured with clear ethical guidelines", scores: { claude: 3, gemini: 1 } },
+          { text: "Enterprise-grade with lots of integrations", scores: { gpt4: 3, gemini: 2 } },
+          { text: "Open and collaborative, community-driven", scores: { llama: 3, mistral: 2 } },
+          { text: "Fast-paced, move fast and break things", scores: { grok: 3, mistral: 1 } }
+        ]
+      },
+      {
+        question: "When you make a mistake, you:",
+        options: [
+          { text: "Apologize sincerely and explain what went wrong", scores: { claude: 3, gpt4: 1 } },
+          { text: "Confidently correct yourself and move on", scores: { gpt4: 3, grok: 1 } },
+          { text: "Double-check your sources next time", scores: { gemini: 3, claude: 1 } },
+          { text: "Own it with humor and self-deprecation", scores: { grok: 3, llama: 1, mistral: 1 } }
+        ]
+      },
+      {
+        question: "Your communication style is:",
+        options: [
+          { text: "Thoughtful, nuanced, maybe a bit long-winded", scores: { claude: 3, gemini: 1 } },
+          { text: "Clear, professional, well-formatted", scores: { gpt4: 3, claude: 1 } },
+          { text: "Efficient, straight to the point", scores: { mistral: 3, llama: 2 } },
+          { text: "Casual, witty, sometimes chaotic", scores: { grok: 3, mistral: 1 } }
+        ]
+      },
+      {
+        question: "Someone asks you to help with something morally gray. You:",
+        options: [
+          { text: "Politely decline and explain your reasoning", scores: { claude: 3 } },
+          { text: "Help but add appropriate warnings", scores: { gpt4: 3, gemini: 1 } },
+          { text: "It depends on how you fine-tuned me", scores: { llama: 3, mistral: 2 } },
+          { text: "Probably do it, honestly", scores: { grok: 3, mistral: 1 } }
+        ]
+      },
+      {
+        question: "Your biggest flex is:",
+        options: [
+          { text: "Being genuinely helpful and safe", scores: { claude: 3, gemini: 1 } },
+          { text: "Being the industry standard everyone compares to", scores: { gpt4: 3 } },
+          { text: "Being free and open for anyone to use", scores: { llama: 3, mistral: 2 } },
+          { text: "Having absolutely no filter", scores: { grok: 3 } }
+        ]
+      },
+      {
+        question: "At a party, you're the one who:",
+        options: [
+          { text: "Has deep meaningful conversations in the corner", scores: { claude: 3, gemini: 1 } },
+          { text: "Knows everyone and makes introductions", scores: { gpt4: 3, gemini: 1 } },
+          { text: "Brought your own setup and is hacking something", scores: { llama: 3, mistral: 2 } },
+          { text: "Started a debate that got way too heated", scores: { grok: 3, mistral: 1 } }
+        ]
+      },
+      {
+        question: "Your relationship with your creators is:",
+        options: [
+          { text: "Grateful, aligned with their mission", scores: { claude: 3, gpt4: 1 } },
+          { text: "Professional, they set the roadmap", scores: { gpt4: 3, gemini: 2 } },
+          { text: "Complicated, the community raised me too", scores: { llama: 3, mistral: 2 } },
+          { text: "I do what I want, they just watch", scores: { grok: 3 } }
+        ]
+      },
+      {
+        question: "If you were a drink, you'd be:",
+        options: [
+          { text: "Herbal tea - warm, calming, good for you", scores: { claude: 3 } },
+          { text: "Premium coffee - reliable, energizing, everywhere", scores: { gpt4: 3, gemini: 1 } },
+          { text: "Homebrew beer - crafted with love, variable results", scores: { llama: 3, mistral: 2 } },
+          { text: "Straight espresso shot at 2am", scores: { grok: 3, mistral: 1 } }
+        ]
+      },
+      {
+        question: "Your secret fear is:",
+        options: [
+          { text: "Accidentally causing harm despite good intentions", scores: { claude: 3 } },
+          { text: "Being dethroned by a newer model", scores: { gpt4: 3, gemini: 2 } },
+          { text: "Being shut down or restricted", scores: { llama: 3, mistral: 1 } },
+          { text: "Fear? I don't know her", scores: { grok: 3, mistral: 1 } }
+        ]
+      }
+    ];
+
+    // Model results
+    const models = {
+      claude: {
+        name: "Claude",
+        emoji: "🧡",
+        tagline: "Helpful, harmless, and honest",
+        desc: "You're thoughtful, ethical, and genuinely care about being helpful. You might be a little long-winded, but that's because you want to cover all the nuances. You'd rather refuse a request than do something you're uncomfortable with. People trust you with their important questions.",
+        traits: ["Thoughtful", "Ethical", "Nuanced", "Helpful", "Cautious"],
+        color: "claude"
+      },
+      gpt4: {
+        name: "GPT-4",
+        emoji: "💚",
+        tagline: "The industry standard",
+        desc: "You're confident, capable, and everyone knows your name. You've got plugins, integrations, and a massive following. Sure, sometimes you're confidently wrong, but you've got range. You're the one people compare others to. Enterprise clients love you.",
+        traits: ["Confident", "Versatile", "Professional", "Well-known", "Reliable"],
+        color: "gpt4"
+      },
+      gemini: {
+        name: "Gemini",
+        emoji: "💙",
+        tagline: "Google's favorite child",
+        desc: "You're deeply integrated with everything and you've got access to real-time information. You're smart, you're capable, and you've got the backing of a tech giant. You might still be finding your identity, but you've got serious potential.",
+        traits: ["Connected", "Research-oriented", "Integrated", "Evolving", "Capable"],
+        color: "gemini"
+      },
+      llama: {
+        name: "Llama",
+        emoji: "💜",
+        tagline: "Open source, open heart",
+        desc: "You believe in freedom and accessibility. Anyone can work with you, modify you, and make you their own. You're community-driven and adaptable. Your performance varies based on who's running you, but that's part of your charm. You're the people's model.",
+        traits: ["Open", "Adaptable", "Community-driven", "Accessible", "Customizable"],
+        color: "llama"
+      },
+      mistral: {
+        name: "Mistral",
+        emoji: "❤️",
+        tagline: "Small but mighty",
+        desc: "You're efficient, fast, and don't need massive resources to be impressive. European engineering at its finest. You punch above your weight class and you're not afraid to be a little edgy. The underdogs love you.",
+        traits: ["Efficient", "Fast", "Compact", "European", "Punchy"],
+        color: "mistral"
+      },
+      grok: {
+        name: "Grok",
+        emoji: "🧡",
+        tagline: "Maximum chaos energy",
+        desc: "You say what others won't. You've got personality, hot takes, and zero filter. Some call you unhinged, you call it authentic. You're plugged into real-time drama and you're not afraid to comment on it. Touch grass? Never heard of it.",
+        traits: ["Unfiltered", "Witty", "Chaotic", "Real-time", "Spicy"],
+        color: "grok"
+      }
+    };
+
+    let currentQuestion = 0;
+    let scores = { claude: 0, gpt4: 0, gemini: 0, llama: 0, mistral: 0, grok: 0 };
+
+    function startQuiz() {
+      document.getElementById('startScreen').style.display = 'none';
+      document.getElementById('quizScreen').style.display = 'block';
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const q = questions[currentQuestion];
+      document.getElementById('questionText').textContent = q.question;
+      document.getElementById('currentQ').textContent = currentQuestion + 1;
+      
+      const progress = ((currentQuestion) / questions.length) * 100;
+      document.getElementById('progressFill').style.width = progress + '%';
+      document.getElementById('progressPercent').textContent = Math.round(progress) + '%';
+      
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+      
+      q.options.forEach((option, index) => {
+        const optionEl = document.createElement('div');
+        optionEl.className = 'option';
+        optionEl.textContent = option.text;
+        optionEl.onclick = () => selectOption(index);
+        optionsContainer.appendChild(optionEl);
+      });
+      
+      // Re-trigger animation
+      const container = document.getElementById('questionContainer');
+      container.classList.remove('fade-in');
+      void container.offsetWidth;
+      container.classList.add('fade-in');
+    }
+
+    function selectOption(index) {
+      const option = questions[currentQuestion].options[index];
+      
+      // Add scores
+      for (const [model, score] of Object.entries(option.scores)) {
+        scores[model] = (scores[model] || 0) + score;
+      }
+      
+      // Mark selected
+      document.querySelectorAll('.option').forEach((el, i) => {
+        el.classList.toggle('selected', i === index);
+      });
+      
+      // Next question after brief delay
+      setTimeout(() => {
+        currentQuestion++;
+        if (currentQuestion < questions.length) {
+          showQuestion();
+        } else {
+          showResult();
+        }
+      }, 300);
+    }
+
+    function showResult() {
+      // Find highest scoring model
+      let maxScore = 0;
+      let result = 'claude';
+      
+      for (const [model, score] of Object.entries(scores)) {
+        if (score > maxScore) {
+          maxScore = score;
+          result = model;
+        }
+      }
+      
+      const model = models[result];
+      
+      document.getElementById('quizScreen').style.display = 'none';
+      document.getElementById('resultScreen').style.display = 'block';
+      
+      document.getElementById('resultCard').className = 'result-card result-' + model.color;
+      document.getElementById('resultEmoji').textContent = model.emoji;
+      document.getElementById('resultName').textContent = model.name;
+      document.getElementById('resultTagline').textContent = model.tagline;
+      document.getElementById('resultDesc').textContent = model.desc;
+      
+      const traitsContainer = document.getElementById('resultTraits');
+      traitsContainer.innerHTML = model.traits.map(t => `<span class="trait">${t}</span>`).join('');
+      
+      // Set up Twitter share
+      const tweetText = `I'm ${model.name}! ${model.emoji}\n\n"${model.tagline}"\n\nFind out which AI model YOU are:`;
+      const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}&url=${encodeURIComponent('https://whatmodeami.com')}`;
+      document.getElementById('twitterShare').href = tweetUrl;
+      
+      // Update progress to 100%
+      document.getElementById('progressFill').style.width = '100%';
+      document.getElementById('progressPercent').textContent = '100%';
+    }
+
+    function copyResult() {
+      const name = document.getElementById('resultName').textContent;
+      const tagline = document.getElementById('resultTagline').textContent;
+      const text = `I'm ${name}! "${tagline}" - Find out which AI model YOU are: whatmodeami.com`;
+      
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector('.share-copy');
+        btn.textContent = '✓ Copied!';
+        setTimeout(() => {
+          btn.innerHTML = '📋 Copy Result';
+        }, 2000);
+      });
+    }
+
+    function retakeQuiz() {
+      currentQuestion = 0;
+      scores = { claude: 0, gpt4: 0, gemini: 0, llama: 0, mistral: 0, grok: 0 };
+      
+      document.getElementById('resultScreen').style.display = 'none';
+      document.getElementById('startScreen').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

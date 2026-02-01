@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 1200px;
+      height: 630px;
+      font-family: 'Space Grotesk', sans-serif;
+      background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    /* Background decoration */
+    .bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.1;
+    }
+    
+    .bg-circle-1 {
+      width: 600px;
+      height: 600px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      top: -200px;
+      right: -100px;
+    }
+    
+    .bg-circle-2 {
+      width: 400px;
+      height: 400px;
+      background: linear-gradient(135deg, #10b981, #3b82f6);
+      bottom: -150px;
+      left: -100px;
+    }
+    
+    .container {
+      text-align: center;
+      z-index: 1;
+      padding: 40px;
+    }
+    
+    .emoji-row {
+      font-size: 60px;
+      margin-bottom: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+    
+    .emoji-item {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 15px 20px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    h1 {
+      font-size: 72px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .subtitle {
+      font-size: 32px;
+      color: #888;
+      margin-bottom: 40px;
+    }
+    
+    .models {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      max-width: 900px;
+    }
+    
+    .model-tag {
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 20px;
+      font-weight: 600;
+      color: #fff;
+    }
+    
+    .tag-claude { background: rgba(217, 119, 6, 0.3); border: 2px solid #d97706; }
+    .tag-gpt4 { background: rgba(16, 185, 129, 0.3); border: 2px solid #10b981; }
+    .tag-gemini { background: rgba(59, 130, 246, 0.3); border: 2px solid #3b82f6; }
+    .tag-llama { background: rgba(139, 92, 246, 0.3); border: 2px solid #8b5cf6; }
+    .tag-mistral { background: rgba(239, 68, 68, 0.3); border: 2px solid #ef4444; }
+    .tag-grok { background: rgba(245, 158, 11, 0.3); border: 2px solid #f59e0b; }
+    
+    .cta {
+      margin-top: 40px;
+      font-size: 24px;
+      color: #667eea;
+      font-weight: 600;
+    }
+    
+    .url {
+      position: absolute;
+      bottom: 30px;
+      right: 40px;
+      font-size: 22px;
+      color: #555;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-circle bg-circle-1"></div>
+  <div class="bg-circle bg-circle-2"></div>
+  
+  <div class="container">
+    <div class="emoji-row">
+      <span class="emoji-item">🧡</span>
+      <span class="emoji-item">💚</span>
+      <span class="emoji-item">💙</span>
+      <span class="emoji-item">💜</span>
+      <span class="emoji-item">❤️</span>
+    </div>
+    
+    <h1>What AI Model Am I?</h1>
+    <p class="subtitle">Discover which AI matches your personality</p>
+    
+    <div class="models">
+      <span class="model-tag tag-claude">Claude</span>
+      <span class="model-tag tag-gpt4">GPT-4</span>
+      <span class="model-tag tag-gemini">Gemini</span>
+      <span class="model-tag tag-llama">Llama</span>
+      <span class="model-tag tag-mistral">Mistral</span>
+      <span class="model-tag tag-grok">Grok</span>
+    </div>
+    
+    <p class="cta">Take the quiz →</p>
+  </div>
+  
+  <div class="url">whatmodeami.com</div>
+</body>
+</html>
